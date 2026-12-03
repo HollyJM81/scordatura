@@ -49,6 +49,8 @@ should appear there, the blog section of the home page.
 
 ## Notes
 
-- The newsletter signup on blog posts is a ConvertKit embed and works independently of Webflow.
+- The newsletter signup (on `/newsletter`, linked from the header CTA, and as a pop-up on blog
+  posts) is a Kit (ConvertKit) JavaScript embed: `scordatura.ck.page/b6c6dc38bc/index.js`. The form
+  is rendered client-side, so it doesn't appear in the HTML. Kit loads its own reCAPTCHA.
 - Social share images (`og:image`) and RSS image links use absolute `https://scordatura.io/...`
   URLs, which resolve once the domain points at the new host.
