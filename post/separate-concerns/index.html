@@ -1,13 +1,535 @@
-<!DOCTYPE html><html data-wf-page="6029391f5a5d413ee360f641" data-wf-site="602840b4ca34274e046e1dea" data-wf-collection="6029391f5a5d41dc4d60f63f" data-wf-item-slug="separate-concerns"><head><meta charset="utf-8"/><title>Separate concerns: Music, code and the paradox of modularity</title><meta content="Dec 02, 2024" name="description"/><meta content="Separate concerns: Music, code and the paradox of modularity" property="og:title"/><meta content="Dec 02, 2024" property="og:description"/><meta content="https://scordatura.io/images/musical-20instruments-20neon.jpg" property="og:image"/><meta content="Separate concerns: Music, code and the paradox of modularity" name="twitter:title"/><meta content="Dec 02, 2024" name="twitter:description"/><meta content="https://scordatura.io/images/musical-20instruments-20neon.jpg" name="twitter:image"/><meta property="og:type" content="website"/><meta content="summary_large_image" name="twitter:card"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="../../css/scordatura.webflow.shared.346d0f550.css" rel="stylesheet" type="text/css"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect"/><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="../../images/icon_whiteorange-20_32x32.png" rel="shortcut icon" type="image/x-icon"/><link href="../../images/icon_whiteorange_256x256.png" rel="apple-touch-icon"/><link href="/post/rss.xml" rel="alternate" title="RSS Feed" type="application/rss+xml"/><script type='text/javascript' src='https://platform-api.sharethis.com/js/sharethis.js#property=602ed3495b508c00110258df&product=undefined' async='async'></script><style>
-.figcaption {
-    position: absolute;
-    bottom: 20px;
-    width: 100%;
-    margin-top: 5px;
-    font-family: sans-serif;
-    color: #ef4b2e;
-    font-size: 12px;
-    line-height: 40px;
-    font-weight: 600;
-</style>
-</head><body class="body-3"><div class="container-4 w-container"><div data-collapse="all" data-animation="default" data-duration="1000" data-easing="ease" data-easing2="ease" role="banner" class="navbar-2 w-nav"><div class="container-2 w-container"><nav role="navigation" class="nav-menu w-nav-menu"><div class="menu-button w-nav-button"><div class="icon w-icon-nav-menu"></div></div><a href="/blog" class="nav-link-5 w-nav-link">Blog</a><a href="/podcast" class="nav-link-5 w-nav-link">Podcast</a><a href="#" class="nav-link-5 w-nav-link">Spotlight</a><a href="#" class="nav-link-5 w-nav-link">About</a></nav></div></div><div class="navbar-logo-left"><div id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416af-0df416ae" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-logo-left-container shadow-three w-nav"><div class="container"><div class="navbar-wrapper w-clearfix"><div id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416cc-0df416ae" class="menu-button-5 w-nav-button"><div class="icon-6 w-icon-nav-menu"></div></div><a id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416b2-0df416ae" href="/" class="navbar-brand w-nav-brand"><img src="../../images/logo_orange.svg" loading="lazy" width="10" id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416b3-0df416ae" alt="" class="image-13"/></a><nav role="navigation" class="nav-menu-wrapper w-nav-menu"><ul role="list" class="nav-menu-two w-list-unstyled"><li><a href="/about" class="nav-link">About</a></li><li></li><li><a href="/digital" class="nav-link">Web &amp; Digital</a></li><li><a href="/blog" class="nav-link">Blog</a></li></ul></nav><a id="w-node-f5466557-a96c-c80b-e2ee-95d4b25586c9-0df416ae" href="/newsletter" class="button-primary navbar w-button">Sign up to Newsletter!</a></div></div></div></div></div><div class="w-container"><div class="div-block-14"><div class="html-embed-4 w-embed"><div class="sharethis-inline-share-buttons"></div></div></div><div><h1 class="heading-26">Separate concerns: Music, code and the paradox of modularity</h1><p class="paragraph-16 w-dyn-bind-empty"></p><div class="text-block-7">December 2, 2024</div><div class="text-block-7">Holly Mathieson</div></div><div><div class="rich-text-block-4 post w-richtext"><figure style="max-width:5110pxpx" class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img loading="lazy" alt="Neon graphic of interconnected musical instruments, contained in the shape of a square." src="../../images/musical-2520instruments-2520neon.jpeg"/></div><figcaption>Graphic by danjazzia on CreativeMarket</figcaption></figure><p>‍</p><p>Whenever I read an engineering article or blog, I reflect on my own learning and practice as an engineer; but also, I can&#x27;t help but make a mental note of how the perspectives might relate to my other world - art music.<br/><br/>Sometimes the parallels are obvious: teleological thinking and the synthesis of multiple cognitive processes, for instance, are at the heart of both music and coding, and allow many people to traverse both industries comfortably.</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img loading="lazy" alt="Graphic illustration in the shape of a blue, human head in profile, with a representation of a web of different nodes of thought radiating from a central circle. " src="../../images/cogs.png"/></div></figure><p>‍<br/>But once we get into architectural principles, <a href="https://www.geeksforgeeks.org/logic-gates/">logic gates</a> (if this, then that), and syntactical structure in software, we musicians find ourselves navigating unfamiliar waters. In many ways, they are calmer, more predictable waters, chiefly because we are not burdened with the chief rogue element in music – humans. (Of course, code can also be muddied by the humans who type the code, but for now I&#x27;m talking about theory, not practice.)<br/><br/>Some of these engineering principles appear so self-evident that they seem like universal truths, so it is baffling that they are so problematic when applied as a theoretical framework to music, despite the myriad similarities between the two fields. I&#x27;ve been mulling over one such principal - <a href="https://en.wikipedia.org/wiki/Separation_of_concerns">Separation of Concerns</a>.</p><p>‍</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img loading="lazy" alt="Hnad-drawn illustration of three small coloured cubes, connected by lines to a larger cube above them." src="../../images/modules.png"/></div></figure><p>‍</p><p>Separation of concerns (or SoC – we coders love our acronyms) has origins in systems theory and problem-solving, and can be applied to every level of software design, engineering and philosophy. In the software world, it refers to the fundamental principle that a system is more testable, adaptable, readable and scalable if it is broken down into simpler, self-contained parts, all of which can be referenced easily from other parts of the system.</p><p>‍</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="3326013" data-share-method="host" data-aspect-ratio="1.33333" data-width="100%"><a href="https://tenor.com/view/star-trek-spock-logical-agree-yes-gif-3326013">Logic GIF</a>from <a href="https://tenor.com/search/star+trek-gifs">Star Trek GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>It is quite simple to demonstrate the idea at the surface level. A self-contained component that, say, displays a pink button on the screen, can be replicated infinitely in your app or program, without any need to retype the code, as long as the other parts of the program know that ‘prettyButton’ is the name (or &quot;variable&quot; for those new to coding), of the component in question. By calling it by its variable, the full code for &#x27;prettyButton&#x27; is invoked and used as needed, but not moved or removed from its own little module of code.</p><p>We can simply and quickly change the colour of all instances of &#x27;prettyButton&#x27; to green by changing the code in the component itself, and the change will be reflected across the entire app, without having to find and amend every instance of the button in the entire codebase. By containing the button in this way, we can also ensure that modifying it will not break the code in any other part of the system, and we can test it in isolation (Unit Testing), saving time and leaving the rest of the system alone.</p><p>‍</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="20762429" data-share-method="host" data-aspect-ratio="1.50943" data-width="100%"><a href="https://tenor.com/view/see-now-this-all-makes-sense-david-david-rose-alexis-alexis-rose-gif-20762429">See Now This All Makes Sense David GIF</a>from <a href="https://tenor.com/search/see+now+this+all+makes+sense-gifs">See Now This All Makes Sense GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>It is such a simple and obvious principle, and can be applied at every level and branch of thinking as a coder. If the individual parts work, the whole will too. How could it not be transferrable to the orchestral world?<br/><br/>Because music.<br/>‍</p><figure class="w-richtext-align-center w-richtext-figure-type-image"><div><img loading="lazy" alt="Chaos, represented by a scribbled ball of squiggles in black ink." src="../../images/chaos.png"/></div></figure><p>‍<br/>At the first parse, SoC seems wholly applicable to music. Orchestras are separated into distinct areas of concern - instrument families, compositional layers, solo players, the conductor... In theory, if all of these separate components are functioning well, the system should work the same every time. Even in a piece for solo instrument, which can most easily be regarded as a cohesive whole, we conceive separate sections, particular corners to be practised in isolation, even individual notes and phrases, which are - as in code - self-contained entities, interconnected via encoded reference. Perfect each moment, and the entirety will be expressed with ease.</p><p>‍</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="14468419" data-share-method="host" data-aspect-ratio="1.78771" data-width="100%"><a href="https://tenor.com/view/line-up-stare-friends-squad-assemble-squad-gif-14468419">Line Up Stare GIF</a>from <a href="https://tenor.com/search/line+up-gifs">Line Up GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>In larger ensembles, the conductor acts as the primary scaffold, supported by certain principal players to maintain the relationships between the separate components. That could be ensuring that be the individual musicians or instrumental families cohere into one auditory mass at a given moment, or ensuring that successive decisions in performance contribute to a cohesive interpretation of the score. <br/><br/>But here we hit a metaphorical snag. One of the quirks of humans making music in ensemble (or even a single human making music alone) is that our separate concerns are almost always contingent. There is no single, repeatable, correct interpretation or performance, neither on the individual level nor as an ensemble (in acoustic, or non-mediated, music, at least). </p><p>‍</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="13841806" data-share-method="host" data-aspect-ratio="1.78" data-width="100%"><a href="https://tenor.com/view/cute-kittens-kitty-line-up-gif-13841806">Cute Kittens GIF</a>from <a href="https://tenor.com/search/cute-gifs">Cute GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>The unique beauty of live music lies in the performer&#x27;s ability to manipulate the infinite possibilities of time, timbre and attention in a unified and transporting manner. This means that if we are to do our job as we should, every circumstance has a cumulative impact upon every moment which is to follow – from the myriad interpretative decisions an artist makes in real-time and rehearsal, to momentary incursions to the performative flow (intentional, environmental, accidental). </p><p>It seems nigh impossible to try to capture such scope for variability in a computer system (though, no doubt, AI will eventually change that). </p><p>‍</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="27060559" data-share-method="host" data-aspect-ratio="1.77778" data-width="100%"><a href="https://tenor.com/view/automatica-robot-kuka-dj-music-gif-27060559">Automatica Robot GIF</a>from <a href="https://tenor.com/search/automatica-gifs">Automatica GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>I won&#x27;t turn this into a trite &quot;computers can&#x27;t steal our jobs&quot; moan. They can, and they already have, in many cases. They can make music more affordable, accessible, and efficient - none of which should be sneered at, given the current arts funding crises and shifting societal priorities. Computation and digitalisation contribute in powerful ways to people&#x27;s enjoyment and experience of music.<br/><br/>But the slippage - the subtle, tidal nudge of human action and interaction that incrementally shapes the flow of a performance - is the very thing that makes live performance so uniquely valuable, and so valuably unique. It is a salve for the self-contained modularity of modern life. Expensive, inefficient, unpredictable and profoundly moving – irrational -  at its best.</p><p>‍</p><p>‍</p><p>One final gif, for good measure.</p><div class="w-embed w-script"><div class="tenor-gif-embed" data-postid="14225320" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/all-stars-triangle-sally-funny-dance-gif-14225320">All Stars Triangle Sally GIF</a>from <a href="https://tenor.com/search/all+stars-gifs">All Stars GIFs</a></div> <script type="text/javascript" aria-hidden="true" async src="https://tenor.com/embed.js"></script></div><p>‍</p><p>‍</p><p>‍</p></div><section class="section-16"><p class="paragraph-28"><br/>Enjoyed the blog? Subscribe to our newsletter to receive it delivered straight to your inbox</p><ul role="list" class="list-2"><li class="list-item-6">A link to the latest blog</li><li class="list-item-7">Music and Digital learning tools</li><li>Spotlights on great projects happening around the world </li></ul><div class="div-block-26"><div class="w-embed w-script"><script async data-uid="b6c6dc38bc" src="https://scordatura.ck.page/b6c6dc38bc/index.js"></script></div></div></section></div></div><footer id="footer" class="footer"><div id="w-node-_72ebb37e-1e82-22e9-024f-f7fe15635315-34210cf1" class="w-layout-layout quick-stack wf-layout-layout"><div class="w-layout-cell cell-2"><div class="w-layout-vflex"><h3 class="heading-44">Sitemap</h3></div><div class="div-block-17"><a href="#" class="w-inline-block"><h4 class="heading-43">Home</h4></a><a href="#" class="w-inline-block"><h4 class="heading-43">About</h4></a><a href="#" class="w-inline-block"></a><a href="#" class="w-inline-block"><h4 class="heading-43">Web &amp; Digital</h4></a><a href="#" class="w-inline-block"><h4 class="heading-43">Blog</h4></a></div></div><div class="w-layout-cell cell-3"><h3 class="heading-44">Legal</h3><a href="../../documents/equal-20rights-20policy.pdf" class="w-inline-block"><h4 class="heading-43">Equal Rights</h4></a><a href="../../documents/accessibility-20policy.pdf" class="w-inline-block"><h4 class="heading-43">Accessibility</h4></a><a href="../../documents/privacy-20policy.pdf" class="w-inline-block"><h4 class="heading-43">Privacy</h4></a></div><div class="w-layout-cell cell"><img src="../../images/logo_blue.png" loading="lazy" sizes="100vw" srcset="../../images/logo_blue-p-500.png 500w, ../../images/logo_blue-p-800.png 800w, ../../images/logo_blue.png 1243w" alt="" class="image-17"/><a href="mailto:info@scordatura.io?subject=website%20inquiry" class="w-inline-block"><h4 class="heading-43">Email us</h4></a><div><a href="https://www.facebook.com/ScordaturaDigital" target="_blank" class="w-inline-block"><img src="../../images/facebook_line.svg" loading="lazy" alt="" class="image-18"/></a><a href="https://www.instagram.com/scordatura_digital/" target="_blank" class="w-inline-block"><img src="../../images/ins_line.svg" loading="lazy" alt="" class="image-19"/></a></div></div></div></footer><script src="../../js/jquery.js" type="text/javascript"></script><script src="../../js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript"></script><script src="../../js/webflow.schunk.76d103addd5748e3.js" type="text/javascript"></script><script src="../../js/webflow.a931d480.7622aa65614553ee.js" type="text/javascript"></script></body></html>
+<!doctype html>
+<html
+  data-wf-page="6029391f5a5d413ee360f641"
+  data-wf-site="602840b4ca34274e046e1dea"
+  data-wf-collection="6029391f5a5d41dc4d60f63f"
+  data-wf-item-slug="separate-concerns"
+>
+  <head>
+    <meta charset="utf-8" />
+    <title>Separate concerns: Music, code and the paradox of modularity</title>
+    <meta content="Dec 02, 2024" name="description" />
+    <meta
+      content="Separate concerns: Music, code and the paradox of modularity"
+      property="og:title"
+    />
+    <meta content="Dec 02, 2024" property="og:description" />
+    <meta
+      content="https://scordatura.io/images/musical-20instruments-20neon.jpg"
+      property="og:image"
+    />
+    <meta
+      content="Separate concerns: Music, code and the paradox of modularity"
+      name="twitter:title"
+    />
+    <meta content="Dec 02, 2024" name="twitter:description" />
+    <meta
+      content="https://scordatura.io/images/musical-20instruments-20neon.jpg"
+      name="twitter:image"
+    />
+    <meta property="og:type" content="website" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Webflow" name="generator" />
+    <link
+      href="../../css/scordatura.webflow.shared.346d0f550.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" />
+    <script
+      src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"
+      type="text/javascript"
+    ></script>
+    <script type="text/javascript">
+      WebFont.load({
+        google: {
+          families: [
+            "Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic",
+          ],
+        },
+      });
+    </script>
+    <script type="text/javascript">
+      !(function (o, c) {
+        var n = c.documentElement,
+          t = " w-mod-";
+        ((n.className += t + "js"),
+          ("ontouchstart" in o || (o.DocumentTouch && c instanceof DocumentTouch)) &&
+            (n.className += t + "touch"));
+      })(window, document);
+    </script>
+    <link
+      href="../../images/icon_whiteorange-20_32x32.png"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link href="../../images/icon_whiteorange_256x256.png" rel="apple-touch-icon" />
+    <link href="/post/rss.xml" rel="alternate" title="RSS Feed" type="application/rss+xml" />
+    <script
+      type="text/javascript"
+      src="https://platform-api.sharethis.com/js/sharethis.js#property=602ed3495b508c00110258df&product=undefined"
+      async="async"
+    ></script>
+    <style>
+      .figcaption {
+          position: absolute;
+          bottom: 20px;
+          width: 100%;
+          margin-top: 5px;
+          font-family: sans-serif;
+          color: #ef4b2e;
+          font-size: 12px;
+          line-height: 40px;
+          font-weight: 600;
+    </style>
+  </head>
+  <body class="body-3">
+    <div class="container-4 w-container">
+      <div
+        data-collapse="all"
+        data-animation="default"
+        data-duration="1000"
+        data-easing="ease"
+        data-easing2="ease"
+        role="banner"
+        class="navbar-2 w-nav"
+      >
+        <div class="container-2 w-container">
+          <nav role="navigation" class="nav-menu w-nav-menu">
+            <div class="menu-button w-nav-button"><div class="icon w-icon-nav-menu"></div></div>
+            <a href="/blog" class="nav-link-5 w-nav-link">Blog</a
+            ><a href="/podcast" class="nav-link-5 w-nav-link">Podcast</a
+            ><a href="#" class="nav-link-5 w-nav-link">Spotlight</a
+            ><a href="#" class="nav-link-5 w-nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+      <div class="navbar-logo-left">
+        <div
+          id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416af-0df416ae"
+          data-animation="default"
+          data-collapse="medium"
+          data-duration="400"
+          data-easing="ease"
+          data-easing2="ease"
+          role="banner"
+          class="navbar-logo-left-container shadow-three w-nav"
+        >
+          <div class="container">
+            <div class="navbar-wrapper w-clearfix">
+              <div
+                id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416cc-0df416ae"
+                class="menu-button-5 w-nav-button"
+              >
+                <div class="icon-6 w-icon-nav-menu"></div>
+              </div>
+              <a
+                id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416b2-0df416ae"
+                href="/"
+                class="navbar-brand w-nav-brand"
+                ><img
+                  src="../../images/logo_orange.svg"
+                  loading="lazy"
+                  width="10"
+                  id="w-node-_0cfe6eec-35ea-fd54-b531-b1460df416b3-0df416ae"
+                  alt=""
+                  class="image-13"
+              /></a>
+              <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+                <ul role="list" class="nav-menu-two w-list-unstyled">
+                  <li><a href="/about" class="nav-link">About</a></li>
+                  <li></li>
+                  <li><a href="/digital" class="nav-link">Web &amp; Digital</a></li>
+                  <li><a href="/blog" class="nav-link">Blog</a></li>
+                </ul>
+              </nav>
+              <a
+                id="w-node-f5466557-a96c-c80b-e2ee-95d4b25586c9-0df416ae"
+                href="/newsletter"
+                class="button-primary navbar w-button"
+                >Sign up to Newsletter!</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="w-container">
+      <div class="div-block-14">
+        <div class="html-embed-4 w-embed"><div class="sharethis-inline-share-buttons"></div></div>
+      </div>
+      <div>
+        <h1 class="heading-26">Separate concerns: Music, code and the paradox of modularity</h1>
+        <p class="paragraph-16 w-dyn-bind-empty"></p>
+        <div class="text-block-7">December 2, 2024</div>
+        <div class="text-block-7">Holly Mathieson</div>
+      </div>
+      <div>
+        <div class="rich-text-block-4 post w-richtext">
+          <figure
+            style="max-width: 5110pxpx"
+            class="w-richtext-align-fullwidth w-richtext-figure-type-image"
+          >
+            <div>
+              <img
+                loading="lazy"
+                alt="Neon graphic of interconnected musical instruments, contained in the shape of a square."
+                src="../../images/musical-2520instruments-2520neon.jpeg"
+              />
+            </div>
+            <figcaption>Graphic by danjazzia on CreativeMarket</figcaption>
+          </figure>
+          <p>‍</p>
+          <p>
+            Whenever I read an engineering article or blog, I reflect on my own learning and
+            practice as an engineer; but also, I can&#x27;t help but make a mental note of how the
+            perspectives might relate to my other world - art music.<br /><br />Sometimes the
+            parallels are obvious: teleological thinking and the synthesis of multiple cognitive
+            processes, for instance, are at the heart of both music and coding, and allow many
+            people to traverse both industries comfortably.
+          </p>
+          <figure class="w-richtext-align-center w-richtext-figure-type-image">
+            <div>
+              <img
+                loading="lazy"
+                alt="Graphic illustration in the shape of a blue, human head in profile, with a representation of a web of different nodes of thought radiating from a central circle. "
+                src="../../images/cogs.png"
+              />
+            </div>
+          </figure>
+          <p>
+            ‍<br />But once we get into architectural principles,
+            <a href="https://www.geeksforgeeks.org/logic-gates/">logic gates</a> (if this, then
+            that), and syntactical structure in software, we musicians find ourselves navigating
+            unfamiliar waters. In many ways, they are calmer, more predictable waters, chiefly
+            because we are not burdened with the chief rogue element in music – humans. (Of course,
+            code can also be muddied by the humans who type the code, but for now I&#x27;m talking
+            about theory, not practice.)<br /><br />Some of these engineering principles appear so
+            self-evident that they seem like universal truths, so it is baffling that they are so
+            problematic when applied as a theoretical framework to music, despite the myriad
+            similarities between the two fields. I&#x27;ve been mulling over one such principal -
+            <a href="https://en.wikipedia.org/wiki/Separation_of_concerns">Separation of Concerns</a
+            >.
+          </p>
+          <p>‍</p>
+          <figure class="w-richtext-align-center w-richtext-figure-type-image">
+            <div>
+              <img
+                loading="lazy"
+                alt="Hnad-drawn illustration of three small coloured cubes, connected by lines to a larger cube above them."
+                src="../../images/modules.png"
+              />
+            </div>
+          </figure>
+          <p>‍</p>
+          <p>
+            Separation of concerns (or SoC – we coders love our acronyms) has origins in systems
+            theory and problem-solving, and can be applied to every level of software design,
+            engineering and philosophy. In the software world, it refers to the fundamental
+            principle that a system is more testable, adaptable, readable and scalable if it is
+            broken down into simpler, self-contained parts, all of which can be referenced easily
+            from other parts of the system.
+          </p>
+          <p>‍</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="3326013"
+              data-share-method="host"
+              data-aspect-ratio="1.33333"
+              data-width="100%"
+            >
+              <a href="https://tenor.com/view/star-trek-spock-logical-agree-yes-gif-3326013"
+                >Logic GIF</a
+              >from <a href="https://tenor.com/search/star+trek-gifs">Star Trek GIFs</a>
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>
+            It is quite simple to demonstrate the idea at the surface level. A self-contained
+            component that, say, displays a pink button on the screen, can be replicated infinitely
+            in your app or program, without any need to retype the code, as long as the other parts
+            of the program know that ‘prettyButton’ is the name (or &quot;variable&quot; for those
+            new to coding), of the component in question. By calling it by its variable, the full
+            code for &#x27;prettyButton&#x27; is invoked and used as needed, but not moved or
+            removed from its own little module of code.
+          </p>
+          <p>
+            We can simply and quickly change the colour of all instances of &#x27;prettyButton&#x27;
+            to green by changing the code in the component itself, and the change will be reflected
+            across the entire app, without having to find and amend every instance of the button in
+            the entire codebase. By containing the button in this way, we can also ensure that
+            modifying it will not break the code in any other part of the system, and we can test it
+            in isolation (Unit Testing), saving time and leaving the rest of the system alone.
+          </p>
+          <p>‍</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="20762429"
+              data-share-method="host"
+              data-aspect-ratio="1.50943"
+              data-width="100%"
+            >
+              <a
+                href="https://tenor.com/view/see-now-this-all-makes-sense-david-david-rose-alexis-alexis-rose-gif-20762429"
+                >See Now This All Makes Sense David GIF</a
+              >from
+              <a href="https://tenor.com/search/see+now+this+all+makes+sense-gifs"
+                >See Now This All Makes Sense GIFs</a
+              >
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>
+            It is such a simple and obvious principle, and can be applied at every level and branch
+            of thinking as a coder. If the individual parts work, the whole will too. How could it
+            not be transferrable to the orchestral world?<br /><br />Because music.<br />‍
+          </p>
+          <figure class="w-richtext-align-center w-richtext-figure-type-image">
+            <div>
+              <img
+                loading="lazy"
+                alt="Chaos, represented by a scribbled ball of squiggles in black ink."
+                src="../../images/chaos.png"
+              />
+            </div>
+          </figure>
+          <p>
+            ‍<br />At the first parse, SoC seems wholly applicable to music. Orchestras are
+            separated into distinct areas of concern - instrument families, compositional layers,
+            solo players, the conductor... In theory, if all of these separate components are
+            functioning well, the system should work the same every time. Even in a piece for solo
+            instrument, which can most easily be regarded as a cohesive whole, we conceive separate
+            sections, particular corners to be practised in isolation, even individual notes and
+            phrases, which are - as in code - self-contained entities, interconnected via encoded
+            reference. Perfect each moment, and the entirety will be expressed with ease.
+          </p>
+          <p>‍</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="14468419"
+              data-share-method="host"
+              data-aspect-ratio="1.78771"
+              data-width="100%"
+            >
+              <a
+                href="https://tenor.com/view/line-up-stare-friends-squad-assemble-squad-gif-14468419"
+                >Line Up Stare GIF</a
+              >from <a href="https://tenor.com/search/line+up-gifs">Line Up GIFs</a>
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>
+            In larger ensembles, the conductor acts as the primary scaffold, supported by certain
+            principal players to maintain the relationships between the separate components. That
+            could be ensuring that be the individual musicians or instrumental families cohere into
+            one auditory mass at a given moment, or ensuring that successive decisions in
+            performance contribute to a cohesive interpretation of the score. <br /><br />But here
+            we hit a metaphorical snag. One of the quirks of humans making music in ensemble (or
+            even a single human making music alone) is that our separate concerns are almost always
+            contingent. There is no single, repeatable, correct interpretation or performance,
+            neither on the individual level nor as an ensemble (in acoustic, or non-mediated, music,
+            at least).
+          </p>
+          <p>‍</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="13841806"
+              data-share-method="host"
+              data-aspect-ratio="1.78"
+              data-width="100%"
+            >
+              <a href="https://tenor.com/view/cute-kittens-kitty-line-up-gif-13841806"
+                >Cute Kittens GIF</a
+              >from <a href="https://tenor.com/search/cute-gifs">Cute GIFs</a>
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>
+            The unique beauty of live music lies in the performer&#x27;s ability to manipulate the
+            infinite possibilities of time, timbre and attention in a unified and transporting
+            manner. This means that if we are to do our job as we should, every circumstance has a
+            cumulative impact upon every moment which is to follow – from the myriad interpretative
+            decisions an artist makes in real-time and rehearsal, to momentary incursions to the
+            performative flow (intentional, environmental, accidental).
+          </p>
+          <p>
+            It seems nigh impossible to try to capture such scope for variability in a computer
+            system (though, no doubt, AI will eventually change that).
+          </p>
+          <p>‍</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="27060559"
+              data-share-method="host"
+              data-aspect-ratio="1.77778"
+              data-width="100%"
+            >
+              <a href="https://tenor.com/view/automatica-robot-kuka-dj-music-gif-27060559"
+                >Automatica Robot GIF</a
+              >from <a href="https://tenor.com/search/automatica-gifs">Automatica GIFs</a>
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>
+            I won&#x27;t turn this into a trite &quot;computers can&#x27;t steal our jobs&quot;
+            moan. They can, and they already have, in many cases. They can make music more
+            affordable, accessible, and efficient - none of which should be sneered at, given the
+            current arts funding crises and shifting societal priorities. Computation and
+            digitalisation contribute in powerful ways to people&#x27;s enjoyment and experience of
+            music.<br /><br />But the slippage - the subtle, tidal nudge of human action and
+            interaction that incrementally shapes the flow of a performance - is the very thing that
+            makes live performance so uniquely valuable, and so valuably unique. It is a salve for
+            the self-contained modularity of modern life. Expensive, inefficient, unpredictable and
+            profoundly moving – irrational -  at its best.
+          </p>
+          <p>‍</p>
+          <p>‍</p>
+          <p>One final gif, for good measure.</p>
+          <div class="w-embed w-script">
+            <div
+              class="tenor-gif-embed"
+              data-postid="14225320"
+              data-share-method="host"
+              data-aspect-ratio="1"
+              data-width="100%"
+            >
+              <a href="https://tenor.com/view/all-stars-triangle-sally-funny-dance-gif-14225320"
+                >All Stars Triangle Sally GIF</a
+              >from <a href="https://tenor.com/search/all+stars-gifs">All Stars GIFs</a>
+            </div>
+            <script
+              type="text/javascript"
+              aria-hidden="true"
+              async
+              src="https://tenor.com/embed.js"
+            ></script>
+          </div>
+          <p>‍</p>
+          <p>‍</p>
+          <p>‍</p>
+        </div>
+        <section class="section-16">
+          <p class="paragraph-28">
+            <br />Enjoyed the blog? Subscribe to our newsletter to receive it delivered straight to
+            your inbox
+          </p>
+          <ul role="list" class="list-2">
+            <li class="list-item-6">A link to the latest blog</li>
+            <li class="list-item-7">Music and Digital learning tools</li>
+            <li>Spotlights on great projects happening around the world</li>
+          </ul>
+          <div class="div-block-26">
+            <div class="w-embed w-script">
+              <script
+                async
+                data-uid="b6c6dc38bc"
+                src="https://scordatura.ck.page/b6c6dc38bc/index.js"
+              ></script>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer id="footer" class="footer">
+      <div
+        id="w-node-_72ebb37e-1e82-22e9-024f-f7fe15635315-34210cf1"
+        class="w-layout-layout quick-stack wf-layout-layout"
+      >
+        <div class="w-layout-cell cell-2">
+          <div class="w-layout-vflex"><h3 class="heading-44">Sitemap</h3></div>
+          <div class="div-block-17">
+            <a href="#" class="w-inline-block"><h4 class="heading-43">Home</h4></a
+            ><a href="#" class="w-inline-block"><h4 class="heading-43">About</h4></a
+            ><a href="#" class="w-inline-block"></a
+            ><a href="#" class="w-inline-block"><h4 class="heading-43">Web &amp; Digital</h4></a
+            ><a href="#" class="w-inline-block"><h4 class="heading-43">Blog</h4></a>
+          </div>
+        </div>
+        <div class="w-layout-cell cell-3">
+          <h3 class="heading-44">Legal</h3>
+          <a href="../../documents/equal-20rights-20policy.pdf" class="w-inline-block"
+            ><h4 class="heading-43">Equal Rights</h4></a
+          ><a href="../../documents/accessibility-20policy.pdf" class="w-inline-block"
+            ><h4 class="heading-43">Accessibility</h4></a
+          ><a href="../../documents/privacy-20policy.pdf" class="w-inline-block"
+            ><h4 class="heading-43">Privacy</h4></a
+          >
+        </div>
+        <div class="w-layout-cell cell">
+          <img
+            src="../../images/logo_blue.png"
+            loading="lazy"
+            sizes="100vw"
+            srcset="
+              ../../images/logo_blue-p-500.png  500w,
+              ../../images/logo_blue-p-800.png  800w,
+              ../../images/logo_blue.png       1243w
+            "
+            alt=""
+            class="image-17"
+          /><a href="mailto:info@scordatura.io?subject=website%20inquiry" class="w-inline-block"
+            ><h4 class="heading-43">Email us</h4></a
+          >
+          <div>
+            <a
+              href="https://www.facebook.com/ScordaturaDigital"
+              target="_blank"
+              class="w-inline-block"
+              ><img
+                src="../../images/facebook_line.svg"
+                loading="lazy"
+                alt=""
+                class="image-18" /></a
+            ><a
+              href="https://www.instagram.com/scordatura_digital/"
+              target="_blank"
+              class="w-inline-block"
+              ><img src="../../images/ins_line.svg" loading="lazy" alt="" class="image-19"
+            /></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../../js/jquery.js" type="text/javascript"></script>
+    <script src="../../js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript"></script>
+    <script src="../../js/webflow.schunk.76d103addd5748e3.js" type="text/javascript"></script>
+    <script src="../../js/webflow.a931d480.7622aa65614553ee.js" type="text/javascript"></script>
+  </body>
+</html>

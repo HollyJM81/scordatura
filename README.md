@@ -32,6 +32,15 @@ python3 -m http.server
 
 Then open http://localhost:8000.
 
+## Formatting
+
+HTML and CSS are formatted with [Prettier](https://prettier.io) (config in `.prettierrc`; vendor
+JS and media are excluded via `.prettierignore`):
+
+```sh
+npx prettier --write .
+```
+
 ## Adding a blog post
 
 Copy an existing `post/<slug>/` folder, rename it to the new slug, and edit its `index.html`
