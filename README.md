@@ -1,8 +1,45 @@
-# scordatura
-src files for scordatura 
+# scordatura.io
 
-src files for webflow/scordatura
+Static export of the Scordatura website, originally built in Webflow.
 
-no html/js/css included for now (22/03/21)
+## Structure
 
-to be updated at a later stage
+```
+index.html              Home page
+about/ archive/ blog/   Static pages, each as <page>/index.html
+digital/ instagram/
+learning/ newsletter/
+podcast/
+post/<slug>/            Blog posts (formerly Webflow CMS items)
+post/rss.xml            Blog RSS feed
+css/                    Webflow site stylesheet
+js/                     Webflow runtime and jQuery
+images/                 Images, fonts and video
+documents/              Policy PDFs
+```
+
+Each page lives in its own folder as `index.html`, so links like `/about` work on any static host
+(Netlify, Cloudflare Pages, GitHub Pages, etc.) without redirects.
+
+## Local preview
+
+Links between pages are root-relative (`/about`), so serve the folder rather than opening files
+directly:
+
+```sh
+python3 -m http.server
+```
+
+Then open http://localhost:8000.
+
+## Adding a blog post
+
+Copy an existing `post/<slug>/` folder, rename it to the new slug, and edit its `index.html`
+(title, meta tags, body). Then add the post to `blog/index.html`, `post/rss.xml` and, if it
+should appear there, the blog section of the home page.
+
+## Notes
+
+- The newsletter signup on blog posts is a ConvertKit embed and works independently of Webflow.
+- Social share images (`og:image`) and RSS image links use absolute `https://scordatura.io/...`
+  URLs, which resolve once the domain points at the new host.
